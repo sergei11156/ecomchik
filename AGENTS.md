@@ -3,6 +3,7 @@
 This is a Symfony project. Check `composer.json` for the exact Symfony/PHP version
 in use, and read `symfony.lock` to see which recipes ran. Don't assume Doctrine,
 Twig, API Platform, Messenger, or Lock are installed unless one of those says so.
+Symfony moved to /app folder to separate it from infrastructure.
 
 ## Ask before generating
 
