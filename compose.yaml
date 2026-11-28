@@ -1,5 +1,21 @@
 
 services:
+  php-fpm:
+    build:
+      context: ./docker/php-fpm
+      args:
+        PHP_FPM_VERSION: 8.6-fpm
+    volumes:
+      - ./app:/app
+    depends_on:
+      database:
+        condition: service_healthy
+  nginx:
+    image: nginx:${NGINX_VERSION:-latest}
+    ports:
+      - "${HOST_PORT}:80"
+    depends_on:
+      - php-fpm
 ###> doctrine/doctrine-bundle ###
   database:
     image: postgres:${POSTGRES_VERSION:-16}-alpine
@@ -8,6 +24,8 @@ services:
       # You should definitely change the password in production
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
       POSTGRES_USER: ${POSTGRES_USER:-app}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
       timeout: 5s
