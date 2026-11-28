@@ -1,10 +1,27 @@
 
 services:
+  php-fpm:
+    build:
+      context: .
+      dockerfile: docker/php-fpm/Dockerfile
+      target: dev
+      args:
+        PHP_FPM_VERSION: 8.6-fpm
+    volumes:
+      - ./app:/app
+  nginx:
+    image: nginx:${NGINX_VERSION:-latest}
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    volumes:
+      - ./app/public:/app/public:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
 ###> doctrine/doctrine-bundle ###
   database:
     ports:
-      - "5432"
-###< doctrine/doctrine-bundle ###
+      - "${POSTGRES_PORT:-5432}:5432"
+  ###< doctrine/doctrine-bundle ###
 
 ###> symfony/mailer ###
   mailer:

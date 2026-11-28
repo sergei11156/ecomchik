@@ -10,13 +10,15 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 FROM base AS dev
 
-COPY app/ ./
-
-RUN composer install --no-interaction
-
 FROM base AS prod
+
 ENV APP_ENV=prod
 
+COPY app/composer.json app/composer.lock app/symfony.lock ./
+
+RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader
+
 COPY app/ ./
 
-RUN composer install --no-dev --no-interaction --optimize-autoloader
+RUN composer dump-autoload --no-dev --optimize --no-interaction \
+    && composer run-script post-install-cmd --no-dev --no-interaction
