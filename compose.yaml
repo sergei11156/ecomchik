@@ -2,7 +2,9 @@
 services:
   php-fpm:
     build:
-      context: ./docker/php-fpm
+      context: .
+      dockerfile: docker/php-fpm/Dockerfile
+      target: dev
       args:
         PHP_FPM_VERSION: 8.6-fpm
     volumes:
