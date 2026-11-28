@@ -1,18 +1,19 @@
-ARG PHP_FPM_VERSION=8.5-fpm
-FROM php:${PHP_FPM_VERSION} AS base
+FROM mlocati/php-extension-installer:2.13.4 AS extension_installer
 
-RUN --mount=type=bind,from=mlocati/php-extension-installer:2,source=/usr/bin/install-php-extensions,target=/usr/local/bin/install-php-extensions \
+FROM php:8.5.13-fpm AS base
+
+RUN --mount=type=bind,from=extension_installer,source=/usr/bin/install-php-extensions,target=/usr/local/bin/install-php-extensions \
     install-php-extensions pdo_pgsql zip
 
 WORKDIR /app
 
 COPY docker/php-fpm/conf.d/app.ini /usr/local/etc/php/conf.d/app.ini
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
 
 FROM base AS dev
 
-RUN --mount=type=bind,from=mlocati/php-extension-installer:2,source=/usr/bin/install-php-extensions,target=/usr/local/bin/install-php-extensions \
+RUN --mount=type=bind,from=extension_installer,source=/usr/bin/install-php-extensions,target=/usr/local/bin/install-php-extensions \
     install-php-extensions xdebug
 
 COPY docker/php-fpm/conf.d/xdebug.ini /usr/local/etc/php/conf.d/zz-xdebug.ini
