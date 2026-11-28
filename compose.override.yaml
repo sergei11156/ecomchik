@@ -6,7 +6,7 @@ services:
       dockerfile: docker/php-fpm/Dockerfile
       target: dev
       args:
-        PHP_FPM_VERSION: 8.6-fpm
+        PHP_FPM_VERSION: 8.5-fpm
     volumes:
       - ./app:/app
   nginx:
@@ -17,7 +17,7 @@ services:
       - ./app/public:/app/public:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
 
-###> doctrine/doctrine-bundle ###
+  ###> doctrine/doctrine-bundle ###
   database:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
