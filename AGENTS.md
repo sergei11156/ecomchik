@@ -79,11 +79,21 @@ Three specifics worth spelling out, because they are easy to get wrong:
 
 ## Testing
 
-Install `symfony/test-pack` if it isn't already. Functional/HTTP tests extend
-`WebTestCase`; service-level tests extend `KernelTestCase`. Run
-`php bin/phpunit` (falls back to `vendor/bin/phpunit`). A feature isn't done
-until it has a test that exercises it the way a caller would, an HTTP request for
-a controller or a service call for a service, not just "it didn't throw."
+- For a new feature or change in behavior, first write a Gherkin specification
+  in the module's `features/` directory. Use concrete business scenarios and
+  English for feature text, step definitions, and test descriptions.
+- Use the PHPSpec CLI to run the feature before implementation, then implement
+  its step definitions in the module's `tests/` directory and make the scenario
+  pass. For example, from `app/` run
+  `vendor/bin/phpspec run Product/features --no-interaction`.
+- Write PHPSpec specifications using `describe`, `it`, and `expect` in the
+  relevant module layer's `specs/` directory (for example, `Domain/specs/`).
+  Use real infrastructure in integration specifications and isolate database
+  changes. Run all specifications and features with
+  `vendor/bin/phpspec run --all --no-interaction`.
+- A feature isn't done until its tests exercise it as a caller would, such as an
+  HTTP request for a controller or a service call for a service, rather than
+  only checking that it did not throw.
 
 ## Code style
 
