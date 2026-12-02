@@ -1,0 +1,30 @@
+doctrine:
+    dbal:
+        types:
+            product_id: App\Product\Infrastructure\Persistence\ProductIdType
+    orm:
+        mappings:
+            Product:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/Product/Domain'
+                prefix: 'App\Product\Domain'
+
+doctrine_migrations:
+    migrations_paths:
+        'App\Product\Migrations': '%kernel.project_dir%/Product/Migrations'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\Product\:
+        resource: '../'
+        exclude:
+            - '../Domain/'
+            - '../Application/specs/'
+            - '../Infrastructure/specs/'
+            - '../Migrations/'
+            - '../config/'
+            - '../tests/'
