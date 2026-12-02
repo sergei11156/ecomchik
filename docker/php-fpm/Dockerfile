@@ -8,6 +8,7 @@ RUN --mount=type=bind,from=extension_installer,source=/usr/bin/install-php-exten
 WORKDIR /app
 
 COPY docker/php-fpm/conf.d/app.ini /usr/local/etc/php/conf.d/app.ini
+COPY docker/php-fpm/php-fpm.conf /usr/local/etc/php-fpm.conf
 
 COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
 
@@ -29,4 +30,6 @@ RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader
 COPY app/ ./
 
 RUN composer dump-autoload --no-dev --optimize --no-interaction \
-    && composer run-script post-install-cmd --no-dev --no-interaction
+    && composer run-script post-install-cmd --no-dev --no-interaction \
+    && php bin/console asset-map:compile \
+    && chown -R www-data:www-data var

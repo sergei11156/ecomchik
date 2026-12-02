@@ -1,6 +1,8 @@
 .DEFAULT_GOAL := help
 
 DEV_COMPOSE := docker compose
+export DEV_UID := $(shell id -u)
+export DEV_GID := $(shell id -g)
 PROD_PROJECT_NAME := $(if $(COMPOSE_PROJECT_NAME),$(COMPOSE_PROJECT_NAME),$(shell basename "$(CURDIR)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_-]//g; s/^[^a-z0-9]*//')-prod)
 PROD_COMPOSE := COMPOSE_PROJECT_NAME=$(PROD_PROJECT_NAME) docker compose -f compose.yaml -f compose.prod.yaml
 

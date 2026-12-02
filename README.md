@@ -18,6 +18,8 @@ make setup
 
 `make setup` builds and starts the containers, installs Composer dependencies into `app/vendor`, and prints the application URL. The default URL is <http://localhost:8080/>. Until an application route is added, Symfony may return a 404 at `/`.
 
+Make runs development PHP-FPM and Composer with your host UID and GID, so they can both write to the mounted application directory. If you run `docker compose up` directly, set `DEV_UID=$(id -u)` and `DEV_GID=$(id -g)` in its environment; otherwise Compose defaults to `1000:1000`. If an earlier setup created root-owned files on Linux, restore ownership once with `sudo chown -R "$(id -u):$(id -g)" app/vendor app/var` before running `make setup` again.
+
 For subsequent starts and common tasks:
 
 ```sh
@@ -39,6 +41,8 @@ The root `.env` configures the host ports and PostgreSQL credentials:
 | --- | --- |
 | `HOST_PORT` | Host port for Nginx |
 | `POSTGRES_PORT` | Host port for PostgreSQL in development |
+| `MAILPIT_SMTP_PORT` | Host port for the Mailpit SMTP server in development (default: 1025) |
+| `MAILPIT_HTTP_PORT` | Host port for the Mailpit web interface in development (default: 8025) |
 | `POSTGRES_DB` | PostgreSQL database name |
 | `POSTGRES_USER` | PostgreSQL user |
 | `POSTGRES_PASSWORD` | PostgreSQL password |
@@ -48,7 +52,7 @@ Change the example password for production. The same credentials are also interp
 To run separate checkouts simultaneously, use distinct Compose project names and host ports:
 
 ```sh
-COMPOSE_PROJECT_NAME=ecomchik-two HOST_PORT=8082 POSTGRES_PORT=5433 make setup
+COMPOSE_PROJECT_NAME=ecomchik-two HOST_PORT=8082 POSTGRES_PORT=5433 MAILPIT_SMTP_PORT=1026 MAILPIT_HTTP_PORT=8026 make setup
 ```
 
 Use the same `COMPOSE_PROJECT_NAME` for subsequent commands targeting that checkout. Project names separate containers, networks, and volumes.
