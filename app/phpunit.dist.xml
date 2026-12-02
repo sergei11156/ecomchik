@@ -30,7 +30,11 @@
     >
         <include>
             <directory>src</directory>
+            <directory>Product</directory>
         </include>
+        <exclude>
+            <directory>Product/tests</directory>
+        </exclude>
 
         <deprecationTrigger>
             <method>Doctrine\Deprecations\Deprecation::trigger</method>
