@@ -10,20 +10,22 @@ PROD_COMPOSE := COMPOSE_PROJECT_NAME=$(PROD_PROJECT_NAME) docker compose -f comp
 
 help:
 	@printf '%s\n' \
-		'make setup             Build and start dev, then install dependencies' \
+		'make setup             Start dev, install dependencies, and apply migrations' \
 		'make up                Build and start dev services' \
 		'make down              Stop dev services (keep database data)' \
 		'make logs              Follow dev logs' \
 		'make shell             Open a shell in the dev PHP container' \
 		'make composer-install  Install dev Composer dependencies' \
 		'make prod-build        Build production PHP and Nginx images' \
-		'make prod-up           Start production services' \
+		'make prod-up           Apply migrations and start production services' \
 		'make prod-down         Stop production services (keep database data)' \
 		'make prod-logs         Follow production logs'
 
 setup:
-	$(DEV_COMPOSE) up -d --build
+	$(DEV_COMPOSE) up -d --build database php-fpm
 	$(MAKE) composer-install
+	$(DEV_COMPOSE) exec -T php-fpm php bin/console doctrine:migrations:migrate --no-interaction
+	$(DEV_COMPOSE) up -d --build nginx
 	@address=$$($(DEV_COMPOSE) port nginx 80) || exit $$?; port=$${address##*:}; printf 'Application URL: http://localhost:%s/\n' "$$port"
 
 up:
@@ -46,7 +48,10 @@ prod-build:
 	$(PROD_COMPOSE) build
 
 prod-up:
-	$(PROD_COMPOSE) up -d
+	$(PROD_COMPOSE) stop nginx
+	$(PROD_COMPOSE) up -d database php-fpm
+	$(PROD_COMPOSE) exec -T php-fpm php bin/console doctrine:migrations:migrate --no-interaction
+	$(PROD_COMPOSE) up -d nginx
 	@address=$$($(PROD_COMPOSE) port nginx 80) || exit $$?; port=$${address##*:}; printf 'Application URL: http://localhost:%s/\n' "$$port"
 
 prod-down:
