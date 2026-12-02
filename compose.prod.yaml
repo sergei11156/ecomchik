@@ -1,0 +1,22 @@
+services:
+  php-fpm:
+    image: ${COMPOSE_PROJECT_NAME}-php-fpm:prod
+    build:
+      context: .
+      dockerfile: docker/php-fpm/Dockerfile
+      target: prod
+
+  nginx:
+    image: ${COMPOSE_PROJECT_NAME}-nginx:prod
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+      target: prod
+      additional_contexts:
+        app: service:php-fpm
+    ports:
+      - "${HOST_PORT:?Set HOST_PORT}:80"
+
+  database:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
