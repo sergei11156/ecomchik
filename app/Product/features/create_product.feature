@@ -1,5 +1,10 @@
 Feature: Creating a product
 
+  Scenario: Normalize product text on creation
+    When the seller creates a product with padded text
+    Then the API response status is 201
+    And the response contains normalized product text
+
   Scenario: Create a product with required fields
     Given no product named "Coffee grinder BDD" exists
     When the seller creates a product named "Coffee grinder BDD" with price 1200 and category "Appliances"

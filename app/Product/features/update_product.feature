@@ -1,5 +1,11 @@
 Feature: Updating a product through the API
 
+  Scenario: Normalize product text on update
+    Given a product named "Coffee grinder" with price 1200 and category "Appliances" exists
+    When the seller updates the product with padded text
+    Then the API response status is 200
+    And the response contains normalized product text
+
   Scenario: Update a product's name and price
     Given a product named "Coffee grinder" with price 1200 and category "Appliances" exists
     When the seller updates the product name to "Electric grinder" and price to 1500 through the API
@@ -26,7 +32,7 @@ Feature: Updating a product through the API
   Scenario: Reject a name used by another product
     Given a product named "Kettle" exists
     And a product named "Coffee grinder" with price 1200 and category "Appliances" exists
-    When the seller updates the product name to "Kettle" and price to 1500 through the API
+    When the seller updates the product name to "  Kettle  " and price to 1500 through the API
     Then the API response status is 409
     And the product has name "Coffee grinder", price 1200 and category "Appliances"
 

@@ -10,10 +10,13 @@ final class UpdateProduct
 {
     private array $provided = [];
 
-    #[Assert\NotBlank(allowNull: true, normalizer: 'trim')]
+    #[Assert\NotBlank(allowNull: true)]
     #[Assert\Length(max: 255)]
     public ?string $name = null {
-        set { $this->name = $value; $this->provided['name'] = true; }
+        set {
+            $this->name = $value;
+            $this->provided['name'] = true;
+        }
     }
 
     #[Assert\Type('integer')]
@@ -22,12 +25,21 @@ final class UpdateProduct
         set { $this->price = $value; $this->provided['price'] = true; }
     }
 
+    #[Assert\NotBlank(allowNull: true)]
+    #[Assert\Length(max: 255)]
     public ?string $category = null {
-        set { $this->category = $value; $this->provided['category'] = true; }
+        set {
+            $this->category = $value;
+            $this->provided['category'] = true;
+        }
     }
 
+    #[Assert\NotBlank(allowNull: true)]
     public ?string $description = null {
-        set { $this->description = $value; $this->provided['description'] = true; }
+        set {
+            $this->description = $value;
+            $this->provided['description'] = true;
+        }
     }
 
     #[Assert\PositiveOrZero]

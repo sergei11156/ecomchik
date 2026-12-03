@@ -3,6 +3,14 @@
 use App\Product\Domain\Product;
 use Symfony\Component\Uid\Uuid;
 
+when('the seller updates the product with padded text', function () {
+    $this->client->jsonRequest('PATCH', '/products/'.$this->productId->toString(), [
+        'name' => '  Electric grinder  ',
+        'category' => '  Appliances  ',
+        'description' => "  Steel burrs\nTwo speeds  ",
+    ]);
+});
+
 given('a product with a description and weight exists', function () {
     $this->productId = $this->repository->nextIdentity();
     $this->repository->save(new Product($this->productId, 'Product '.Uuid::v7()->toRfc4122(), 'Appliances', 'Description', 1200, 2.5));

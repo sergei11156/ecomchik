@@ -36,6 +36,22 @@ given('no product named {string} exists', function (string $name) {
     expect($this->repository->existsWithName($name))->toBeFalse();
 });
 
+when('the seller creates a product with padded text', function () {
+    $this->client->jsonRequest('POST', '/products', [
+        'name' => '  Electric grinder  ',
+        'price' => 1200,
+        'category' => '  Appliances  ',
+        'description' => "  Steel burrs\nTwo speeds  ",
+    ]);
+});
+
+then('the response contains normalized product text', function () {
+    $data = json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+    expect($data['name'])->toBe('Electric grinder');
+    expect($data['category'])->toBe('Appliances');
+    expect($data['description'])->toBe("Steel burrs\nTwo speeds");
+});
+
 given('a product named {string} exists', function (string $name) {
     $this->repository->save(new Product($this->repository->nextIdentity(), $name, 'Appliances', null, 1200, null));
 });
