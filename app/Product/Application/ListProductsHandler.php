@@ -9,8 +9,8 @@ final readonly class ListProductsHandler
     }
 
     /** @return list<ProductListItem> */
-    public function __invoke(): array
+    public function __invoke(Pagination $pagination): array
     {
-        return $this->reader->all();
+        return $this->reader->page($pagination);
     }
 }

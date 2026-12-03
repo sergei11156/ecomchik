@@ -1,5 +1,6 @@
 <?php
 
+use App\Product\Application\Pagination;
 use App\Product\Application\ProductListItem;
 use App\Product\Application\ListProductsHandler;
 use App\Product\Infrastructure\FakeProductListReader;
@@ -15,7 +16,7 @@ describe(ListProductsHandler::class, function() {
 
         // When: the product list is requested.
         $handler = new ListProductsHandler($reader);
-        $result = $handler();
+        $result = $handler(new Pagination());
 
         // Then: the available products are returned.
         expect($result)->toBe($products);
@@ -24,6 +25,6 @@ describe(ListProductsHandler::class, function() {
     it('returns an empty list when there are no products', function () {
         $handler = new ListProductsHandler(new FakeProductListReader());
 
-        expect($handler())->toBe([]);
+        expect($handler(new Pagination()))->toBe([]);
     });
 });

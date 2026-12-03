@@ -5,5 +5,5 @@ namespace App\Product\Application;
 interface ProductListReader
 {
     /** @return list<ProductListItem> */
-    public function all(): array;
+    public function page(Pagination $pagination): array;
 }

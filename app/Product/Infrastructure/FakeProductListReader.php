@@ -2,6 +2,7 @@
 
 namespace App\Product\Infrastructure;
 
+use App\Product\Application\Pagination;
 use App\Product\Application\ProductListItem;
 use App\Product\Application\ProductListReader;
 
@@ -12,8 +13,8 @@ final readonly class FakeProductListReader implements ProductListReader
     {
     }
 
-    public function all(): array
+    public function page(Pagination $pagination): array
     {
-        return $this->products;
+        return \array_slice($this->products, $pagination->offset(), $pagination->limit);
     }
 }

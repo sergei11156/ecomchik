@@ -51,3 +51,12 @@ then('the API response contains an empty product list', function () {
     $products = json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
     expect($products)->toBe([]);
 });
+
+when('the customer requests the product list with query {string}', function (string $query) {
+    $this->client->request('GET', '/products?'.$query, server: ['HTTP_ACCEPT' => 'application/json']);
+});
+
+then('the API response contains exactly {int} product', function (int $count) {
+    $products = json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+    expect(count($products))->toBe($count);
+});

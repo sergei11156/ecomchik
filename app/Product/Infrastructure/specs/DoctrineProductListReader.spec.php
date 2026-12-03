@@ -1,5 +1,6 @@
 <?php
 
+use App\Product\Application\Pagination;
 use App\Product\Application\ProductListItem;
 use App\Kernel;
 use App\Product\Domain\Product;
@@ -35,12 +36,12 @@ describe(DoctrineProductListReader::class, function () {
         $this->entityManager->flush();
         $this->entityManager->clear();
 
-        expect($this->reader->all())->toBeLike([
+        expect($this->reader->page(new Pagination()))->toBeLike([
             new ProductListItem('Coffee grinder', 1200, 'Appliances'),
         ]);
     });
 
     it('returns an empty list when no products exist', function () {
-        expect($this->reader->all())->toBe([]);
+        expect($this->reader->page(new Pagination()))->toBe([]);
     });
 });
