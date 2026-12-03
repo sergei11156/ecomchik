@@ -6,7 +6,7 @@ export DEV_GID := $(shell id -g)
 PROD_PROJECT_NAME := $(if $(COMPOSE_PROJECT_NAME),$(COMPOSE_PROJECT_NAME),$(shell basename "$(CURDIR)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_-]//g; s/^[^a-z0-9]*//')-prod)
 PROD_COMPOSE := COMPOSE_PROJECT_NAME=$(PROD_PROJECT_NAME) docker compose -f compose.yaml -f compose.prod.yaml
 
-.PHONY: help setup up down logs shell composer-install check coverage prod-build prod-up prod-down prod-logs
+.PHONY: help setup up down logs shell composer-install test-unit check coverage prod-build prod-up prod-down prod-logs
 
 help:
 	@printf '%s\n' \
@@ -16,6 +16,7 @@ help:
 		'make logs              Follow dev logs' \
 		'make shell             Open a shell in the dev PHP container' \
 		'make composer-install  Install dev Composer dependencies' \
+		'make test-unit         Run Domain, Application and UI specs without PostgreSQL' \
 		'make check             Check migrations, container and PHPSpec in a temporary database' \
 		'make coverage          Run checks and report Product line coverage' \
 		'make prod-build        Build production PHP and Nginx images' \
@@ -45,6 +46,10 @@ shell:
 
 composer-install:
 	$(DEV_COMPOSE) exec -T php-fpm composer install --no-interaction
+
+test-unit:
+	$(DEV_COMPOSE) run --rm --no-deps -T -e APP_ENV=test php-fpm \
+		vendor/bin/phpspec run Product/Domain/specs Product/Application/specs Product/UI/specs --no-interaction
 
 check coverage:
 	$(DEV_COMPOSE) up -d --wait database php-fpm

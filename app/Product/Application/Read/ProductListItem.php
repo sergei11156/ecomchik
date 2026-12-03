@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\Application;
+namespace App\Product\Application\Read;
 
 final readonly class ProductListItem
 {

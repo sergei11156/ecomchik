@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\Domain;
+namespace App\Product\Application;
 
 final class ProductNotFound extends \DomainException
 {

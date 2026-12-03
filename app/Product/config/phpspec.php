@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'bootstrap' => 'tests/bootstrap.php',
     'features_path' => 'Product/features',
     'steps_path' => 'Product/tests',
     'coverage_exclude' => [
@@ -9,11 +10,10 @@ return [
         'Product/Infrastructure/Fake*.php',
     ],
     'suites' => [
-        'product_specs' => [
-            'paths' => ['Product/Application/specs', 'Product/Domain/specs', 'Product/Infrastructure/specs'],
-        ],
-        'product_features' => [
-            'paths' => ['Product/features'],
-        ],
+        'domain' => ['paths' => ['Product/Domain/specs']],
+        'application' => ['paths' => ['Product/Application/specs']],
+        'infrastructure' => ['paths' => ['Product/Infrastructure/specs']],
+        'ui' => ['paths' => ['Product/UI/specs']],
+        'http' => ['paths' => ['Product/features']],
     ],
 ];

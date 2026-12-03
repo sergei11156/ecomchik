@@ -20,14 +20,12 @@ describe(Product::class, function () {
             ->toThrow(InvalidArgumentException::class, 'Product weight cannot be negative.');
     });
 
-    it('preserves the product description', function () {
-        // Given: the seller has prepared a product description.
+    it('accepts the maximum price and rejects a price above it', function () {
         $id = ProductId::fromString('019b0c54-7b18-7b1f-86cc-3e2e802f7e39');
-        // When: the product is created with a description.
-        $product = new Product($id, 'Name', 'Category', 'Product description', 1200, null);
+        $product = new Product($id, 'Name', null, null, 2147483647, null);
 
-        // Then: the product contains the specified description.
-        expect($product->description())->toBe('Product description');
+        expect(fn () => $product->changePrice(2147483648))->toThrow(InvalidArgumentException::class);
+        expect($product->price())->toBe(2147483647);
     });
 
     it('allows zero price and weight', function () {

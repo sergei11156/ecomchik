@@ -3,9 +3,9 @@
 namespace App\Product\UI;
 
 use App\Product\Application\ProductDetails;
-use App\Product\Application\UpdateProduct;
-use App\Product\Application\UpdateProductHandler;
-use App\Product\Domain\ProductNotFound;
+use App\Product\Application\ProductNotFound;
+use App\Product\Application\Write\UpdateProduct;
+use App\Product\Application\Write\UpdateProductHandler;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\HttpKernel\Attribute\Serialize;

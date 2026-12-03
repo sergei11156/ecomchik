@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\Infrastructure\Persistence;
+namespace App\Product\Infrastructure;
 
 use App\Product\Domain\ProductId;
 use Doctrine\DBAL\Platforms\AbstractPlatform;

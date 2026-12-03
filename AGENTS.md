@@ -81,21 +81,25 @@ Three specifics worth spelling out, because they are easy to get wrong:
 
 ## Testing
 
-- For a new feature or change in behavior, first write a Gherkin specification
-  in the module's `features/` directory. Use concrete business scenarios and
-  English for feature text, step definitions, and test descriptions.
-- Use the PHPSpec CLI to run the feature before implementation, then implement
-  its step definitions in the module's `tests/` directory and make the scenario
-  pass. For example, from `app/` run
-  `vendor/bin/phpspec run Product/features --no-interaction`.
-- Write PHPSpec specifications using `describe`, `it`, and `expect` in the
-  relevant module layer's `specs/` directory (for example, `Domain/specs/`).
-  Use real infrastructure in integration specifications and isolate database
-  changes. Run all specifications and features with
-  `vendor/bin/phpspec run --all --no-interaction`.
-- A feature isn't done until its tests exercise it as a caller would, such as an
-  HTTP request for a controller or a service call for a service, rather than
-  only checking that it did not throw.
+- Write the specification at the layer that owns the behavior and run it before
+  implementing the change. Use English for descriptions, Gherkin, and steps.
+- `Domain/specs` (`domain`) is the unit suite for invariants, errors, and edge
+  cases. Run it without Symfony Kernel or a database.
+- `Application/specs` (`application`) exercises each class's own behavior
+  through its public interface. Prefer one representative example per class.
+  Use in-memory adapters that expose saved state only after a write. Give
+  delegation and framework behavior to the suites that own them.
+- `Infrastructure/specs` (`infrastructure`) exercises real adapters against
+  PostgreSQL, including queries, persistence, and fixture loading. Isolate
+  writes in transactions and invoke the fixture directly when testing its data.
+- `UI/specs` (`ui`) checks HTTP adapter decisions by calling controllers or
+  related classes directly. Use in-memory adapters for dependencies.
+- `features/` (`http`) contains one short HTTP overview per module, with one
+  real request and PostgreSQL per scenario. Cover each operation's success and
+  one representative validation error. Use `tests/` for step definitions.
+- Run `make test-unit` for Domain, Application, and UI without PostgreSQL,
+  or `make check` for all suites and the migration checks. See
+  [Database migrations](README.md#database-migrations) for targeted runs.
 
 ## Code style
 

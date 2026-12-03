@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\Application;
+namespace App\Product\Application\Write;
 
 use App\Product\Domain\Product;
 use Symfony\Component\Validator\Constraints as Assert;

@@ -2,8 +2,8 @@
 
 namespace App\Product\UI;
 
-use App\Product\Application\CreateProduct;
-use App\Product\Application\UpdateProduct;
+use App\Product\Application\Write\CreateProduct;
+use App\Product\Application\Write\UpdateProduct;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 

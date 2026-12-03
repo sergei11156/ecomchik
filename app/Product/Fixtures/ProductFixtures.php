@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\Infrastructure\Fixtures;
+namespace App\Product\Fixtures;
 
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;

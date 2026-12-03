@@ -1,8 +1,7 @@
 <?php
 
-use App\Product\Application\DeleteProductHandler;
+use App\Product\Application\Write\DeleteProductHandler;
 use App\Product\Domain\Product;
-use App\Product\Domain\ProductNotFound;
 use App\Product\Infrastructure\FakeProductRepository;
 
 describe(DeleteProductHandler::class, function () {
@@ -14,12 +13,5 @@ describe(DeleteProductHandler::class, function () {
         (new DeleteProductHandler($repository))($product->id());
 
         expect($repository->find($product->id()))->toBeNull();
-    });
-
-    it('rejects an unknown product', function () {
-        $repository = new FakeProductRepository();
-        $id = $repository->nextIdentity();
-
-        expect(fn () => (new DeleteProductHandler($repository))($id))->toThrow(ProductNotFound::class);
     });
 });

@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Product\Application;
+namespace App\Product\Application\Write;
 
+use App\Product\Application\ProductNotFound;
 use App\Product\Domain\ProductId;
-use App\Product\Domain\ProductNotFound;
-use App\Product\Domain\ProductRepositoryInterface;
+use App\Product\Application\ProductRepository;
 
 final readonly class DeleteProductHandler
 {
-    public function __construct(private ProductRepositoryInterface $repository)
+    public function __construct(private ProductRepository $repository)
     {
     }
 

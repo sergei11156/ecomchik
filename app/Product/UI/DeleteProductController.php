@@ -2,8 +2,8 @@
 
 namespace App\Product\UI;
 
-use App\Product\Application\DeleteProductHandler;
-use App\Product\Domain\ProductNotFound;
+use App\Product\Application\ProductNotFound;
+use App\Product\Application\Write\DeleteProductHandler;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

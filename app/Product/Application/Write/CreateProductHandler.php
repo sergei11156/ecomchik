@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Product\Application;
+namespace App\Product\Application\Write;
 
+use App\Product\Application\ProductDetails;
 use App\Product\Domain\Product;
-use App\Product\Domain\ProductRepositoryInterface;
+use App\Product\Application\ProductRepository;
 
 class CreateProductHandler
 {
     public function __construct(
-        private ProductRepositoryInterface $repository
+        private ProductRepository $repository
     )
     {
     }

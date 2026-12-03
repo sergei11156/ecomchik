@@ -1,7 +1,7 @@
 doctrine:
     dbal:
         types:
-            product_id: App\Product\Infrastructure\Persistence\ProductIdType
+            product_id: App\Product\Infrastructure\ProductIdType
     orm:
         mappings:
             Product:
@@ -24,22 +24,23 @@ services:
         exclude:
             - '../Domain/'
             - '../Application/specs/'
-            - '../Infrastructure/Fixtures/'
+            - '../Fixtures/'
             - '../Infrastructure/specs/'
+            - '../UI/specs/'
             - '../Migrations/'
             - '../config/'
             - '../tests/'
 
 when@dev:
     services:
-        App\Product\Infrastructure\Fixtures\:
-            resource: '../Infrastructure/Fixtures/'
+        App\Product\Fixtures\:
+            resource: '../Fixtures/'
             autowire: true
             autoconfigure: true
 
 when@test:
     services:
-        App\Product\Infrastructure\Fixtures\:
-            resource: '../Infrastructure/Fixtures/'
+        App\Product\Fixtures\:
+            resource: '../Fixtures/'
             autowire: true
             autoconfigure: true

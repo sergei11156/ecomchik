@@ -2,9 +2,9 @@
 
 namespace App\Product\UI;
 
-use App\Product\Application\Pagination;
-use App\Product\Application\ProductListItem;
-use App\Product\Application\ProductListReader;
+use App\Product\Application\ProductRepository;
+use App\Product\Application\Read\Pagination;
+use App\Product\Application\Read\ProductListItem;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -19,8 +19,8 @@ final class ListProductsController extends AbstractController
     public function __invoke(
         #[MapQueryString(validationFailedStatusCode: Response::HTTP_UNPROCESSABLE_ENTITY, mapWhenEmpty: true)]
         Pagination $pagination,
-        ProductListReader $reader,
+        ProductRepository $repository,
     ): array {
-        return $reader->page($pagination);
+        return $repository->page($pagination);
     }
 }

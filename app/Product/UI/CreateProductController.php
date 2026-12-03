@@ -2,9 +2,9 @@
 
 namespace App\Product\UI;
 
-use App\Product\Application\CreateProduct;
-use App\Product\Application\CreateProductHandler;
 use App\Product\Application\ProductDetails;
+use App\Product\Application\Write\CreateProduct;
+use App\Product\Application\Write\CreateProductHandler;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;

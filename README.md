@@ -103,11 +103,11 @@ The database user and name in the first command should match the values in your 
 
 `make coverage` runs the same checks with Xdebug and reports line coverage for loaded Product code. The report excludes specs, step definitions, and in-memory fakes. Fully unloaded files are outside the denominator.
 
-Product specifications live in the `specs` directories of `Application`, `Domain`, and `Infrastructure`. Gherkin features are in `app/Product/features`, with their step definitions in `app/Product/tests`. PHPSpec runs both specifications and features; the infrastructure specs and HTTP scenarios use PostgreSQL. To run them separately:
+Product has five PHPSpec suites: `domain`, `application`, `infrastructure`, `ui`, and `http`. Once Composer dependencies are installed, `make test-unit` runs the domain, application, and UI specs in a disposable PHP container without starting PostgreSQL. Infrastructure specs and the HTTP overview use PostgreSQL. From `app/`, run specific suites by directory:
 
 ```sh
-docker compose exec -T php-fpm php vendor/bin/phpspec run Product/Application/specs Product/Domain/specs Product/Infrastructure/specs --no-interaction
-docker compose exec -T php-fpm php vendor/bin/phpspec run Product/features --no-interaction
+vendor/bin/phpspec run Product/Domain/specs Product/Application/specs Product/UI/specs --no-interaction
+APP_ENV=test vendor/bin/phpspec run Product/Infrastructure/specs Product/features --no-interaction
 ```
 
 PostgreSQL data persists in a named Docker volume when containers are stopped or recreated. Doctrine migrations can be applied from the running development PHP container:
