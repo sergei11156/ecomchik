@@ -13,7 +13,7 @@ final readonly class UpdateProductHandler
     {
     }
 
-    public function __invoke(ProductId $id, UpdateProduct $changes): void
+    public function __invoke(ProductId $id, UpdateProduct $changes): ProductDetails
     {
         $product = $this->repository->find($id) ?? throw new ProductNotFound();
 
@@ -37,5 +37,7 @@ final readonly class UpdateProductHandler
         }
 
         $this->repository->save($product);
+
+        return ProductDetails::fromProduct($product);
     }
 }

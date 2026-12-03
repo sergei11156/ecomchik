@@ -30,13 +30,6 @@ class CreateProductHandler
         );
         $this->repository->save($product);
 
-        return new ProductDetails(
-            id: $product->id()->toString(),
-            name: $product->name(),
-            price: $product->price(),
-            category: $product->category(),
-            description: $product->description(),
-            weight: $product->weight(),
-        );
+        return ProductDetails::fromProduct($product);
     }
 }

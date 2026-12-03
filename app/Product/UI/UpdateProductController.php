@@ -2,10 +2,9 @@
 
 namespace App\Product\UI;
 
-use App\Product\Application\GetProductHandler;
+use App\Product\Application\ProductDetails;
 use App\Product\Application\UpdateProduct;
 use App\Product\Application\UpdateProductHandler;
-use App\Product\Application\ProductDetails;
 use App\Product\Domain\ProductId;
 use App\Product\Domain\ProductNameAlreadyExists;
 use App\Product\Domain\ProductNotFound;
@@ -20,7 +19,7 @@ final class UpdateProductController extends AbstractController
 {
     #[Route('/products/{id}', name: 'product_update', methods: ['PATCH'], format: 'json')]
     #[Serialize]
-    public function __invoke(string $id, #[MapRequestPayload] UpdateProduct $changes, UpdateProductHandler $handler, GetProductHandler $getProduct): ProductDetails|JsonResponse
+    public function __invoke(string $id, #[MapRequestPayload] UpdateProduct $changes, UpdateProductHandler $handler): ProductDetails|JsonResponse
     {
         try {
             $productId = ProductId::fromString($id);
@@ -29,13 +28,11 @@ final class UpdateProductController extends AbstractController
         }
 
         try {
-            $handler($productId, $changes);
+            return $handler($productId, $changes);
         } catch (ProductNotFound) {
             throw $this->createNotFoundException('Product not found.');
         } catch (ProductNameAlreadyExists $exception) {
             return $this->json(['error' => $exception->getMessage()], Response::HTTP_CONFLICT);
         }
-
-        return $getProduct($productId) ?? throw $this->createNotFoundException('Product not found.');
     }
 }
