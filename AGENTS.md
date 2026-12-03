@@ -81,23 +81,24 @@ Three specifics worth spelling out, because they are easy to get wrong:
 
 ## Testing
 
-- Write the specification at the layer that owns the behavior and run it before
-  implementing the change. Use English for descriptions, Gherkin, and steps.
-- `Domain/specs` (`domain`) is the unit suite for invariants, errors, and edge
+- Write the PHPUnit test at the layer that owns the behavior and run it before
+  implementing the change. Use English for test names and descriptions.
+- `Domain/tests` (`domain`) is the unit suite for invariants, errors, and edge
   cases. Run it without Symfony Kernel or a database.
-- `Application/specs` (`application`) exercises each class's own behavior
+- `Application/tests` (`application`) exercises each class's own behavior
   through its public interface. Prefer one representative example per class.
   Use in-memory adapters that expose saved state only after a write. Give
   delegation and framework behavior to the suites that own them.
-- `Infrastructure/specs` (`infrastructure`) exercises real adapters against
-  PostgreSQL, including queries, persistence, and fixture loading. Isolate
-  writes in transactions and invoke the fixture directly when testing its data.
-- `UI/specs` (`ui`) checks HTTP adapter decisions by calling controllers or
+- `Infrastructure/tests` (`infrastructure`) exercises real adapters against
+  PostgreSQL with Symfony's `KernelTestCase`. Invoke fixtures directly when
+  testing their data.
+- `API/tests` (`api`) checks HTTP adapter decisions by calling controllers or
   related classes directly. Use in-memory adapters for dependencies.
-- `features/` (`http`) contains one short HTTP overview per module, with one
-  real request and PostgreSQL per scenario. Cover each operation's success and
-  one representative validation error. Use `tests/` for step definitions.
-- Run `make test-unit` for Domain, Application, and UI without PostgreSQL,
+- `tests/` (`http`) contains one short HTTP overview per module using Symfony's
+  `WebTestCase`. Use one Symfony HTTP request and PostgreSQL per test. Cover
+  each operation's success and one representative validation error.
+- DoctrineTestBundle isolates infrastructure and HTTP writes in transactions.
+- Run `make test-unit` for Domain, Application, and API without PostgreSQL,
   or `make check` for all suites and the migration checks. See
   [Database migrations](README.md#database-migrations) for targeted runs.
 

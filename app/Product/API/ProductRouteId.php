@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\UI;
+namespace App\Product\API;
 
 use App\Product\Domain\ProductId;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

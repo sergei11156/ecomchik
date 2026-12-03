@@ -94,20 +94,20 @@ Functional tests use the separate PostgreSQL database `app_test`. Create it, app
 ```sh
 docker compose exec -T database createdb -U app app_test
 docker compose exec -T php-fpm php bin/console doctrine:migrations:migrate --env=test --no-interaction
-docker compose exec -T php-fpm php vendor/bin/phpspec run --all --no-interaction
+docker compose exec -T php-fpm vendor/bin/phpunit
 ```
 
 The database user and name in the first command should match the values in your Compose environment if they differ from the defaults. The test database is separate from the development database.
 
-`make check` creates a temporary PostgreSQL database, applies migrations, validates the Doctrine schema and Symfony container, runs PHPSpec, then rolls back the migrations. It drops the temporary database when the run ends. CI also builds the production images.
+`make check` creates a temporary PostgreSQL database, applies migrations, validates the Doctrine schema and Symfony container, runs PHPUnit, then rolls back the migrations. It drops the temporary database when the run ends. CI also builds the production images.
 
-`make coverage` runs the same checks with Xdebug and reports line coverage for loaded Product code. The report excludes specs, step definitions, and in-memory fakes. Fully unloaded files are outside the denominator.
+`make coverage` runs the same checks with Xdebug and reports Product line coverage. The report excludes tests, migrations, and in-memory fakes.
 
-Product has five PHPSpec suites: `domain`, `application`, `infrastructure`, `ui`, and `http`. Once Composer dependencies are installed, `make test-unit` runs the domain, application, and UI specs in a disposable PHP container without starting PostgreSQL. Infrastructure specs and the HTTP overview use PostgreSQL. From `app/`, run specific suites by directory:
+Product has five PHPUnit suites: `domain`, `application`, `infrastructure`, `api`, and `http`. Once Composer dependencies are installed, `make test-unit` runs the domain, application, and API tests without starting PostgreSQL. The infrastructure and HTTP suites use PostgreSQL with automatic per-test rollback. From `app/`, run specific suites by name:
 
 ```sh
-vendor/bin/phpspec run Product/Domain/specs Product/Application/specs Product/UI/specs --no-interaction
-APP_ENV=test vendor/bin/phpspec run Product/Infrastructure/specs Product/features --no-interaction
+vendor/bin/phpunit --testsuite domain,application,api
+vendor/bin/phpunit --testsuite infrastructure,http
 ```
 
 PostgreSQL data persists in a named Docker volume when containers are stopped or recreated. Doctrine migrations can be applied from the running development PHP container:

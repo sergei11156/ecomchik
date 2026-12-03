@@ -23,10 +23,10 @@ services:
         resource: '../'
         exclude:
             - '../Domain/'
-            - '../Application/specs/'
+            - '../Application/tests/'
             - '../Fixtures/'
-            - '../Infrastructure/specs/'
-            - '../UI/specs/'
+            - '../Infrastructure/tests/'
+            - '../API/tests/'
             - '../Migrations/'
             - '../config/'
             - '../tests/'

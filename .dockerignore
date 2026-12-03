@@ -11,6 +11,5 @@ app/config/secrets/prod/prod.decrypt.private.php
 app/vendor
 app/var
 app/tests
-app/Product/features
 app/Product/tests
-app/Product/**/specs
+app/Product/**/tests

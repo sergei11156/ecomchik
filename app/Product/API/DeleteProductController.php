@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Product\UI;
+namespace App\Product\API;
 
 use App\Product\Application\ProductNotFound;
 use App\Product\Application\Write\DeleteProductHandler;

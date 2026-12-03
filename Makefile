@@ -16,8 +16,8 @@ help:
 		'make logs              Follow dev logs' \
 		'make shell             Open a shell in the dev PHP container' \
 		'make composer-install  Install dev Composer dependencies' \
-		'make test-unit         Run Domain, Application and UI specs without PostgreSQL' \
-		'make check             Check migrations, container and PHPSpec in a temporary database' \
+		'make test-unit         Run Domain, Application and API tests without PostgreSQL' \
+		'make check             Check migrations, container and PHPUnit in a temporary database' \
 		'make coverage          Run checks and report Product line coverage' \
 		'make prod-build        Build production PHP and Nginx images' \
 		'make prod-up           Apply migrations and start production services' \
@@ -49,7 +49,7 @@ composer-install:
 
 test-unit:
 	$(DEV_COMPOSE) run --rm --no-deps -T -e APP_ENV=test php-fpm \
-		vendor/bin/phpspec run Product/Domain/specs Product/Application/specs Product/UI/specs --no-interaction
+		vendor/bin/phpunit --testsuite domain,application,api
 
 check coverage:
 	$(DEV_COMPOSE) up -d --wait database php-fpm
@@ -64,9 +64,9 @@ check coverage:
 				php bin/console doctrine:migrations:migrate --no-interaction; \
 				php bin/console doctrine:schema:validate --no-interaction; \
 				php bin/console lint:container; \
-				vendor/bin/phpspec run --all --no-interaction "$$@"; \
+				vendor/bin/phpunit "$$@"; \
 				php bin/console doctrine:migrations:migrate first --no-interaction' \
-			sh $(if $(filter coverage,$@),--coverage --coverage-src=Product)
+			sh $(if $(filter coverage,$@),--coverage-text)
 
 prod-build:
 	$(PROD_COMPOSE) build

@@ -18,8 +18,20 @@
     </php>
 
     <testsuites>
-        <testsuite name="Project Test Suite">
-            <directory>tests</directory>
+        <testsuite name="domain">
+            <directory>Product/Domain/tests</directory>
+        </testsuite>
+        <testsuite name="application">
+            <directory>Product/Application/tests</directory>
+        </testsuite>
+        <testsuite name="api">
+            <directory>Product/API/tests</directory>
+        </testsuite>
+        <testsuite name="infrastructure">
+            <directory>Product/Infrastructure/tests</directory>
+        </testsuite>
+        <testsuite name="http">
+            <directory>Product/tests</directory>
         </testsuite>
     </testsuites>
 
@@ -29,11 +41,16 @@
             restrictWarnings="true"
     >
         <include>
-            <directory>src</directory>
             <directory>Product</directory>
         </include>
         <exclude>
             <directory>Product/tests</directory>
+            <directory>Product/Domain/tests</directory>
+            <directory>Product/Application/tests</directory>
+            <directory>Product/API/tests</directory>
+            <directory>Product/Infrastructure/tests</directory>
+            <directory>Product/Migrations</directory>
+            <file>Product/Infrastructure/FakeProductRepository.php</file>
         </exclude>
 
         <deprecationTrigger>
@@ -44,5 +61,6 @@
     </source>
 
     <extensions>
+        <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension" />
     </extensions>
 </phpunit>
