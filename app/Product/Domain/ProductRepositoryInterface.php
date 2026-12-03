@@ -2,7 +2,6 @@
 namespace App\Product\Domain;
 
 interface ProductRepositoryInterface {
-    public function existsWithName(string $name): bool;
     public function nextIdentity(): ProductId;
 
     public function find(ProductId $id): ?Product;

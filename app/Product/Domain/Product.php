@@ -6,7 +6,6 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'product')]
-#[ORM\UniqueConstraint(name: 'uniq_product_name', columns: ['name'])]
 final class Product
 {
     public const int MAX_PRICE = (1 << 31) - 1;

@@ -29,12 +29,12 @@ Feature: Updating a product through the API
     Then the API response status is 200
     And the product has name "Coffee grinder", price 1500 and category "Appliances"
 
-  Scenario: Reject a name used by another product
+  Scenario: Rename a product to a name already in use
     Given a product named "Kettle" exists
     And a product named "Coffee grinder" with price 1200 and category "Appliances" exists
     When the seller updates the product name to "  Kettle  " and price to 1500 through the API
-    Then the API response status is 409
-    And the product has name "Coffee grinder", price 1200 and category "Appliances"
+    Then the API response status is 200
+    And the product has name "Kettle", price 1500 and category "Appliances"
 
   Scenario: Clear optional product details
     Given a product with a description and weight exists

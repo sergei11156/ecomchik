@@ -5,8 +5,6 @@ namespace App\Product\Infrastructure\Persistence;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
 use App\Product\Domain\ProductRepositoryInterface;
-use App\Product\Domain\ProductNameAlreadyExists;
-use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\Uid\Uuid;
@@ -23,11 +21,6 @@ final readonly class DoctrineProductRepository implements ProductRepositoryInter
         return ProductId::fromString(Uuid::v7()->toRfc4122());
     }
 
-    public function existsWithName(string $name): bool
-    {
-        return null !== $this->entityManager->getRepository(Product::class)->findOneBy(['name' => $name]);
-    }
-
     public function find(ProductId $id): ?Product
     {
         return $this->entityManager->find(Product::class, $id);
@@ -36,15 +29,7 @@ final readonly class DoctrineProductRepository implements ProductRepositoryInter
     public function save(Product $product): void
     {
         $this->entityManager->persist($product);
-        try {
-            $this->entityManager->flush();
-        } catch (UniqueConstraintViolationException $exception) {
-            if (!str_contains(strtolower($exception->getMessage()), 'uniq_product_name')) {
-                throw $exception;
-            }
-
-            throw new ProductNameAlreadyExists($product->name(), $exception);
-        }
+        $this->entityManager->flush();
     }
 
     public function remove(Product $product): void

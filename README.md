@@ -83,11 +83,13 @@ After applying migrations, load the demo products when you need them:
 docker compose exec -T php-fpm php bin/console doctrine:fixtures:load --env=dev --append --no-interaction
 ```
 
-Use `--env=test` to load them into the migrated test database. Keep `--append` to preserve existing data. Products whose names already exist are skipped, so the command can be run again.
+Use `--env=test` to load them into the migrated test database. Keep `--append` to preserve existing data. Demo products use fixed IDs, so rerunning the command skips previously loaded demo products. Products may share a name.
 
 ## Database migrations
 
-Product migrations are stored in `app/Product/Migrations`. Functional tests use the separate PostgreSQL database `app_test`; prepare it once, then apply migrations and run tests:
+Product uses a single initial migration in `app/Product/Migrations`. Messenger keeps its migration in `app/migrations`. If your local database already ran the previous Product migration history, use a fresh database for the new history.
+
+Functional tests use the separate PostgreSQL database `app_test`. Create it, apply migrations, and run tests:
 
 ```sh
 docker compose exec -T database createdb -U app app_test

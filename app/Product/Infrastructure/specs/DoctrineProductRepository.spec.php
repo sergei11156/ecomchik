@@ -3,7 +3,6 @@
 use App\Kernel;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
-use App\Product\Domain\ProductNameAlreadyExists;
 use App\Product\Infrastructure\Persistence\DoctrineProductRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Dotenv\Dotenv;
@@ -13,7 +12,7 @@ describe(DoctrineProductRepository::class, function () {
 
 
     it('saves and loads a product from the database', function () {
-        // Given: a product with a unique name.
+        // Given: a product with a generated ID.
         $name = 'Product '.Uuid::v7()->toRfc4122();
         $id = ProductId::fromString(Uuid::v7()->toRfc4122());
         $product = new Product($id, $name, 'Category', 'Description', 1200, null);
@@ -25,17 +24,19 @@ describe(DoctrineProductRepository::class, function () {
 
         // Then: the product details are preserved.
         expect($saved)->toBeLike($product);
-        expect($this->repository->existsWithName($name))->toBeTrue();
     });
 
-    it('rejects a duplicate name at the database boundary', function () {
+    it('stores two products with the same name under distinct IDs', function () {
         $name = 'Product '.Uuid::v7()->toRfc4122();
         $firstId = ProductId::fromString(Uuid::v7()->toRfc4122());
         $secondId = ProductId::fromString(Uuid::v7()->toRfc4122());
         $this->repository->save(new Product($firstId, $name, 'Category', null, 1200, null));
 
-        expect(fn () => $this->repository->save(new Product($secondId, $name, 'Category', null, 1200, null)))
-            ->toThrow(ProductNameAlreadyExists::class);
+        $this->repository->save(new Product($secondId, $name, 'Category', null, 800, null));
+        $this->entityManager->clear();
+
+        expect($this->repository->find($firstId)->price())->toBe(1200);
+        expect($this->repository->find($secondId)->price())->toBe(800);
     });
 
     beforeEach(function () {

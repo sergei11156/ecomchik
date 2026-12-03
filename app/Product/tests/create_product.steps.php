@@ -1,7 +1,5 @@
 <?php
 
-use PhpSpec\StoryBDD\DataTable;
-
 use App\Kernel;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductRepositoryInterface;
@@ -30,10 +28,6 @@ afterScenario(function () {
     if (isset($this->kernel)) {
         $this->kernel->shutdown();
     }
-});
-
-given('no product named {string} exists', function (string $name) {
-    expect($this->repository->existsWithName($name))->toBeFalse();
 });
 
 when('the seller creates a product with padded text', function () {
@@ -77,12 +71,6 @@ then('the product description and weight are not specified', function () {
     expect($data)->toBeOfType('array')->toHaveKey('description')->toHaveKey('weight');
     expect($data['description'])->toBeNull();
     expect($data['weight'])->toBeNull();
-});
-
-then('creation is rejected with status 409 and a duplicate name message', function () {
-    expect($this->client->getResponse()->getStatusCode())->toBe(Response::HTTP_CONFLICT);
-    $data = json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
-    expect($data)->toBe(['error' => sprintf('Product with name "%s" already exists.', $this->request['name'])]);
 });
 
 then('creation is rejected with status 422', function () {

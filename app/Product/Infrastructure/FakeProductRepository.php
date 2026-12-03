@@ -13,17 +13,6 @@ final class FakeProductRepository implements ProductRepositoryInterface
     private array $products = [];
     private ?ProductId $lastIdentity = null;
 
-    public function existsWithName(string $name): bool
-    {
-        foreach ($this->products as $product) {
-            if ($product->name() === $name) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     public function nextIdentity(): ProductId
     {
         return $this->lastIdentity = ProductId::fromString(Uuid::v7()->toRfc4122());

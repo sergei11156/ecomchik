@@ -3,7 +3,6 @@
 namespace App\Product\Application;
 
 use App\Product\Domain\ProductId;
-use App\Product\Domain\ProductNameAlreadyExists;
 use App\Product\Domain\ProductNotFound;
 use App\Product\Domain\ProductRepositoryInterface;
 
@@ -17,10 +16,7 @@ final readonly class UpdateProductHandler
     {
         $product = $this->repository->find($id) ?? throw new ProductNotFound();
 
-        if ($changes->has('name') && $changes->name !== $product->name()) {
-            if ($this->repository->existsWithName($changes->name)) {
-                throw new ProductNameAlreadyExists($changes->name);
-            }
+        if ($changes->has('name')) {
             $product->rename($changes->name);
         }
         if ($changes->has('price')) {
