@@ -1,5 +1,6 @@
 <?php
 
+use App\Product\Application\ProductListItem;
 use App\Product\Application\ListProductsHandler;
 use App\Product\Infrastructure\FakeProductListReader;
 
@@ -7,8 +8,8 @@ describe(ListProductsHandler::class, function() {
     it('returns the available products', function () {
         // Given: the product list contains two products.
         $products = [
-            ['name' => 'Coffee grinder', 'price' => 1200, 'category' => 'Appliances'],
-            ['name' => 'Kettle', 'price' => 800, 'category' => 'Appliances'],
+            new ProductListItem('Coffee grinder', 1200, 'Appliances'),
+            new ProductListItem('Kettle', 800, 'Appliances'),
         ];
         $reader = new FakeProductListReader($products);
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Product\Application\ProductListItem;
 use App\Kernel;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
@@ -34,8 +35,8 @@ describe(DoctrineProductListReader::class, function () {
         $this->entityManager->flush();
         $this->entityManager->clear();
 
-        expect($this->reader->all())->toBe([
-            ['name' => 'Coffee grinder', 'price' => 1200, 'category' => 'Appliances'],
+        expect($this->reader->all())->toBeLike([
+            new ProductListItem('Coffee grinder', 1200, 'Appliances'),
         ]);
     });
 

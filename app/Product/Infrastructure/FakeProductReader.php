@@ -2,17 +2,18 @@
 
 namespace App\Product\Infrastructure;
 
+use App\Product\Application\ProductDetails;
 use App\Product\Application\ProductReader;
 use App\Product\Domain\ProductId;
 
 final readonly class FakeProductReader implements ProductReader
 {
-    /** @param array<string, array{id: string, name: string, price: int, category: ?string, description: ?string, weight: ?float}> $products */
+    /** @param array<string, ProductDetails> $products */
     public function __construct(private array $products = [])
     {
     }
 
-    public function find(ProductId $id): ?array
+    public function find(ProductId $id): ?ProductDetails
     {
         return $this->products[$id->toString()] ?? null;
     }

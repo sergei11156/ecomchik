@@ -3,7 +3,6 @@
 namespace App\Product\Application;
 
 use App\Product\Domain\Product;
-use App\Product\Domain\ProductId;
 use App\Product\Domain\ProductNameAlreadyExists;
 use App\Product\Domain\ProductRepositoryInterface;
 
@@ -15,7 +14,7 @@ class CreateProductHandler
     {
     }
 
-    public function __invoke(CreateProduct $createProduct): ProductId
+    public function __invoke(CreateProduct $createProduct): ProductDetails
     {
         if ($this->repository->existsWithName($createProduct->name)) {
             throw new ProductNameAlreadyExists($createProduct->name);
@@ -31,6 +30,13 @@ class CreateProductHandler
         );
         $this->repository->save($product);
 
-        return $product->id();
+        return new ProductDetails(
+            id: $product->id()->toString(),
+            name: $product->name(),
+            price: $product->price(),
+            category: $product->category(),
+            description: $product->description(),
+            weight: $product->weight(),
+        );
     }
 }

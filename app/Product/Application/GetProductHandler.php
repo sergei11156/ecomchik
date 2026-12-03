@@ -10,8 +10,7 @@ final readonly class GetProductHandler
     {
     }
 
-    /** @return array{id: string, name: string, price: int, category: ?string, description: ?string, weight: ?float}|null */
-    public function __invoke(ProductId $id): ?array
+    public function __invoke(ProductId $id): ?ProductDetails
     {
         return $this->reader->find($id);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Product\Infrastructure\Persistence;
 
+use App\Product\Application\ProductDetails;
 use App\Product\Application\ProductReader;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
@@ -15,7 +16,7 @@ final readonly class DoctrineProductReader implements ProductReader
     {
     }
 
-    public function find(ProductId $id): ?array
+    public function find(ProductId $id): ?ProductDetails
     {
         $product = $this->entityManager->createQueryBuilder()
             ->select('product.name', 'product.price', 'product.category', 'product.description', 'product.weight')
@@ -25,6 +26,6 @@ final readonly class DoctrineProductReader implements ProductReader
             ->getQuery()
             ->getOneOrNullResult();
 
-        return null === $product ? null : ['id' => $id->toString(), ...$product];
+        return null === $product ? null : new ProductDetails($id->toString(), ...$product);
     }
 }

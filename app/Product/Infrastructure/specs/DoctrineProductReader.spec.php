@@ -1,5 +1,6 @@
 <?php
 
+use App\Product\Application\ProductDetails;
 use App\Kernel;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
@@ -34,14 +35,7 @@ describe(DoctrineProductReader::class, function () {
         $this->entityManager->flush();
         $this->entityManager->clear();
 
-        expect($this->reader->find($id))->toBe([
-            'id' => $id->toString(),
-            'name' => $name,
-            'price' => 1200,
-            'category' => 'Appliances',
-            'description' => 'Description',
-            'weight' => 2.5,
-        ]);
+        expect($this->reader->find($id))->toBeLike(new ProductDetails($id->toString(), $name, 1200, 'Appliances', 'Description', 2.5));
     });
 
     it('returns null for an unknown identifier', function () {

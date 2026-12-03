@@ -42,6 +42,21 @@ final class Product
         return $this->name;
     }
 
+    public function price(): int
+    {
+        return $this->price;
+    }
+
+    public function category(): ?string
+    {
+        return $this->category;
+    }
+
+    public function weight(): ?float
+    {
+        return $this->weight;
+    }
+
     public function rename(string $name): void
     {
         $this->name = $name;

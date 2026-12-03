@@ -8,7 +8,7 @@ final readonly class ListProductsHandler
     {
     }
 
-    /** @return list<array{name: string, price: int, category: string|null}> */
+    /** @return list<ProductListItem> */
     public function __invoke(): array
     {
         return $this->reader->all();
