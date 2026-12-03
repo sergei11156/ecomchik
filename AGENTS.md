@@ -73,17 +73,36 @@ Three specifics worth spelling out, because they are easy to get wrong:
 - If Doctrine ORM is installed, schema changes go through migrations
   (`bin/console make:migration`, then `doctrine:migrations:migrate`), never
   `doctrine:schema:update` or hand-written SQL.
+- For migration placement and the local verification workflow, see
+  [Database migrations](README.md#database-migrations).
 - `.env` is committed and holds defaults only. Real secrets belong in `.env.local`
   (git-ignored) or the secrets vault (`bin/console secrets:set`), read via
   `%env(...)%`.
 
 ## Testing
 
-Install `symfony/test-pack` if it isn't already. Functional/HTTP tests extend
-`WebTestCase`; service-level tests extend `KernelTestCase`. Run
-`php bin/phpunit` (falls back to `vendor/bin/phpunit`). A feature isn't done
-until it has a test that exercises it the way a caller would, an HTTP request for
-a controller or a service call for a service, not just "it didn't throw."
+- Write the PHPUnit test at the layer that owns the behavior and run it before
+  implementing the change. Use English for test names and descriptions.
+- `Domain/tests` (`domain`) is the unit suite for invariants, errors, and edge
+  cases. Run it without Symfony Kernel or a database.
+- `Application/tests` (`application`) exercises each class's own behavior
+  through its public interface. Prefer one representative example per class.
+  Use in-memory adapters that expose saved state only after a write. Give
+  delegation and framework behavior to the suites that own them.
+- `Infrastructure/tests` (`infrastructure`) exercises real adapters against
+  PostgreSQL with Symfony's `KernelTestCase`. Invoke fixtures directly when
+  testing their data.
+- `API/tests` (`api`) checks HTTP adapter decisions by calling controllers or
+  related classes directly. Use in-memory adapters for dependencies.
+  Exercise request DTO constraints directly with Symfony Validator.
+- `tests/` (`http`) contains one short HTTP overview per module using Symfony's
+  `WebTestCase`. Use one Symfony HTTP request and PostgreSQL per test. Cover
+  each operation's success and one representative validation error.
+- DoctrineTestBundle isolates infrastructure and HTTP writes in transactions.
+- Start with the narrowest test that exercises the changed behavior. Use
+  `make test-unit TEST_FILTER=TestClassOrMethod` for a focused run without
+  PostgreSQL. Run `make check` for the full suite and migration checks. See
+  [Database migrations](README.md#database-migrations) for targeted runs.
 
 ## Code style
 

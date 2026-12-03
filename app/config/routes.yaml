@@ -9,3 +9,6 @@
 
 controllers:
     resource: routing.controllers
+
+product_controllers:
+    resource: ../Product/config/routes.yaml

@@ -10,3 +10,6 @@ app/config/secrets/prod/prod.decrypt.private.php
 
 app/vendor
 app/var
+app/tests
+app/Product/tests
+app/Product/**/tests
