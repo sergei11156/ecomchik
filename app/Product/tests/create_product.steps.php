@@ -98,3 +98,8 @@ then('the product is created with price {int}', function (int $price) {
     $data = json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
     expect($data['price'])->toBe($price);
 });
+
+when('the seller creates a product with a name of {int} copies of {string}', function (int $length, string $character) {
+    $name = str_repeat('SPACE' === $character ? ' ' : $character, $length);
+    $this->client->jsonRequest('POST', '/products', ['name' => $name, 'price' => 100]);
+});

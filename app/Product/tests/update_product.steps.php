@@ -36,3 +36,8 @@ then('the product has name {string}, price {int} and category {string}', functio
     expect($data['price'])->toBeLike($price);
     expect($data['category'])->toBe($category);
 });
+
+when('the seller updates a product with a name of {int} copies of {string}', function (int $length, string $character) {
+    $name = str_repeat('SPACE' === $character ? ' ' : $character, $length);
+    $this->client->jsonRequest('PATCH', '/products/'.$this->productId->toString(), ['name' => $name]);
+});

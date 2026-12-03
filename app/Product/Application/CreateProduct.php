@@ -9,6 +9,8 @@ final readonly class CreateProduct
 {
 
     public function __construct(
+        #[Assert\NotBlank(normalizer: 'trim')]
+        #[Assert\Length(max: 255)]
         public string $name,
         #[Assert\NotNull]
         #[Assert\Type('integer')]

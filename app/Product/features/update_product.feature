@@ -47,3 +47,14 @@ Feature: Updating a product through the API
     When the seller clears the product name through the API
     Then the API response status is 422
     And the product has name "Coffee grinder", price 1200 and category "Appliances"
+
+  Scenario Outline: Reject an invalid product name
+    Given a product named "Coffee grinder" with price 1200 and category "Appliances" exists
+    When the seller updates a product with a name of <length> copies of "<character>"
+    Then the API response status is 422
+
+    Examples:
+      | length | character |
+      | 0      | x         |
+      | 3      | SPACE     |
+      | 256    | x         |

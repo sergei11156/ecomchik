@@ -33,3 +33,13 @@ Feature: Creating a product
   Scenario: Accept the largest price supported by the database
     When the seller creates a product with price 2147483647
     Then the product is created with price 2147483647
+
+  Scenario Outline: Reject an invalid product name
+    When the seller creates a product with a name of <length> copies of "<character>"
+    Then creation is rejected with status 422
+
+    Examples:
+      | length | character |
+      | 0      | x         |
+      | 3      | SPACE     |
+      | 256    | x         |

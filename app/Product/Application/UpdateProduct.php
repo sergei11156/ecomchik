@@ -10,6 +10,8 @@ final class UpdateProduct
 {
     private array $provided = [];
 
+    #[Assert\NotBlank(allowNull: true, normalizer: 'trim')]
+    #[Assert\Length(max: 255)]
     public ?string $name = null {
         set { $this->name = $value; $this->provided['name'] = true; }
     }
