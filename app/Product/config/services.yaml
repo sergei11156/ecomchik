@@ -24,7 +24,22 @@ services:
         exclude:
             - '../Domain/'
             - '../Application/specs/'
+            - '../Infrastructure/Fixtures/'
             - '../Infrastructure/specs/'
             - '../Migrations/'
             - '../config/'
             - '../tests/'
+
+when@dev:
+    services:
+        App\Product\Infrastructure\Fixtures\:
+            resource: '../Infrastructure/Fixtures/'
+            autowire: true
+            autoconfigure: true
+
+when@test:
+    services:
+        App\Product\Infrastructure\Fixtures\:
+            resource: '../Infrastructure/Fixtures/'
+            autowire: true
+            autoconfigure: true

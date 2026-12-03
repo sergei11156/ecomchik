@@ -75,6 +75,16 @@ make prod-down  # Stop production containers, keeping database data
 
 Use the same `HOST_PORT` when running production commands if it differs from `.env`. Set real production secrets through the deployment environment; the example values are for local use.
 
+## Demo product fixtures
+
+After applying migrations, load the demo products when you need them:
+
+```bash
+docker compose exec -T php-fpm php bin/console doctrine:fixtures:load --env=dev --append --no-interaction
+```
+
+Use `--env=test` to load them into the migrated test database. Keep `--append` to preserve existing data. Products whose names already exist are skipped, so the command can be run again.
+
 ## Database migrations
 
 Product migrations are stored in `app/Product/Migrations`. Functional tests use the separate PostgreSQL database `app_test`; prepare it once, then apply migrations and run tests:

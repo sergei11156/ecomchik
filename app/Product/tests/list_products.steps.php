@@ -56,7 +56,7 @@ when('the customer requests the product list with query {string}', function (str
     $this->client->request('GET', '/products?'.$query, server: ['HTTP_ACCEPT' => 'application/json']);
 });
 
-then('the API response contains exactly {int} product', function (int $count) {
+then('the product count in the response is {int}', function (int $count) {
     $products = json_decode($this->client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
     expect(count($products))->toBe($count);
 });

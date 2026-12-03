@@ -36,7 +36,7 @@ Feature: Listing products through the API
       | Toaster        | 1500  | Appliances |
     When the customer requests the product list with query "page=2&limit=1"
     Then the API response status is 200
-    And the API response contains exactly 1 product
+    And the product count in the response is 1
     And the API response contains the following products:
       | name           | price | category   |
       | Coffee grinder | 1200  | Appliances |
