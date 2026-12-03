@@ -5,7 +5,6 @@ namespace App\Product\UI;
 use App\Product\Application\ProductDetails;
 use App\Product\Application\UpdateProduct;
 use App\Product\Application\UpdateProductHandler;
-use App\Product\Domain\ProductId;
 use App\Product\Domain\ProductNotFound;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
@@ -18,11 +17,7 @@ final class UpdateProductController extends AbstractController
     #[Serialize]
     public function __invoke(string $id, #[MapRequestPayload] UpdateProduct $changes, UpdateProductHandler $handler): ProductDetails
     {
-        try {
-            $productId = ProductId::fromString($id);
-        } catch (\InvalidArgumentException) {
-            throw $this->createNotFoundException('Product not found.');
-        }
+        $productId = ProductRouteId::parse($id);
 
         try {
             return $handler($productId, $changes);
