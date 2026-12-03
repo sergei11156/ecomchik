@@ -6,7 +6,7 @@ export DEV_GID := $(shell id -g)
 PROD_PROJECT_NAME := $(if $(COMPOSE_PROJECT_NAME),$(COMPOSE_PROJECT_NAME),$(shell basename "$(CURDIR)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_-]//g; s/^[^a-z0-9]*//')-prod)
 PROD_COMPOSE := COMPOSE_PROJECT_NAME=$(PROD_PROJECT_NAME) docker compose -f compose.yaml -f compose.prod.yaml
 
-.PHONY: help setup up down logs shell composer-install prod-build prod-up prod-down prod-logs
+.PHONY: help setup up down logs shell composer-install check coverage prod-build prod-up prod-down prod-logs
 
 help:
 	@printf '%s\n' \
@@ -16,6 +16,8 @@ help:
 		'make logs              Follow dev logs' \
 		'make shell             Open a shell in the dev PHP container' \
 		'make composer-install  Install dev Composer dependencies' \
+		'make check             Check migrations, container and PHPSpec in a temporary database' \
+		'make coverage          Run checks and report Product line coverage' \
 		'make prod-build        Build production PHP and Nginx images' \
 		'make prod-up           Apply migrations and start production services' \
 		'make prod-down         Stop production services (keep database data)' \
@@ -43,6 +45,23 @@ shell:
 
 composer-install:
 	$(DEV_COMPOSE) exec -T php-fpm composer install --no-interaction
+
+check coverage:
+	$(DEV_COMPOSE) up -d --wait database php-fpm
+	$(MAKE) composer-install
+	@set -eu; \
+		test_token=_check_$$(date -u +%Y%m%d%H%M%S)_$$$$; \
+		$(DEV_COMPOSE) exec -T database sh -ec 'createdb -U "$$POSTGRES_USER" "$${POSTGRES_DB}_test$$1"' sh "$$test_token"; \
+		cleanup() { $(DEV_COMPOSE) exec -T database sh -ec 'dropdb -U "$$POSTGRES_USER" "$${POSTGRES_DB}_test$$1"' sh "$$test_token"; }; \
+		trap cleanup EXIT; \
+		$(DEV_COMPOSE) exec -T -e APP_ENV=test -e TEST_TOKEN="$$test_token" \
+			-e XDEBUG_MODE=$(if $(filter coverage,$@),coverage,off) php-fpm sh -ec '\
+				php bin/console doctrine:migrations:migrate --no-interaction; \
+				php bin/console doctrine:schema:validate --no-interaction; \
+				php bin/console lint:container; \
+				vendor/bin/phpspec run --all --no-interaction "$$@"; \
+				php bin/console doctrine:migrations:migrate first --no-interaction' \
+			sh $(if $(filter coverage,$@),--coverage --coverage-src=Product)
 
 prod-build:
 	$(PROD_COMPOSE) build

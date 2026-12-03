@@ -99,6 +99,10 @@ docker compose exec -T php-fpm php vendor/bin/phpspec run --all --no-interaction
 
 The database user and name in the first command should match the values in your Compose environment if they differ from the defaults. The test database is separate from the development database.
 
+`make check` creates a temporary PostgreSQL database, applies migrations, validates the Doctrine schema and Symfony container, runs PHPSpec, then rolls back the migrations. It drops the temporary database when the run ends. CI also builds the production images.
+
+`make coverage` runs the same checks with Xdebug and reports line coverage for loaded Product code. The report excludes specs, step definitions, and in-memory fakes. Fully unloaded files are outside the denominator.
+
 Product specifications live in the `specs` directories of `Application`, `Domain`, and `Infrastructure`. Gherkin features are in `app/Product/features`, with their step definitions in `app/Product/tests`. PHPSpec runs both specifications and features; the infrastructure specs and HTTP scenarios use PostgreSQL. To run them separately:
 
 ```sh
