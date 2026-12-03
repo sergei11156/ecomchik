@@ -49,13 +49,20 @@ final class ProductApiTest extends WebTestCase
     public function testListsProducts(): void
     {
         $this->entityManager->createQuery('DELETE FROM '.Product::class.' product')->execute();
-        $this->saveCoffeeGrinder();
+        $id = $this->saveCoffeeGrinder();
 
         $this->client->request('GET', '/products');
 
         self::assertResponseStatusCodeSame(Response::HTTP_OK);
         self::assertSame([
-            ['name' => 'Coffee grinder', 'price' => 1200, 'category' => 'Appliances'],
+            [
+                'id' => $id->toString(),
+                'name' => 'Coffee grinder',
+                'price' => 1200,
+                'category' => 'Appliances',
+                'description' => 'Steel burrs',
+                'weight' => 1.5,
+            ],
         ], $this->responseJson());
     }
 

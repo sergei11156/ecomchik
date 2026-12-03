@@ -94,12 +94,14 @@ Three specifics worth spelling out, because they are easy to get wrong:
   testing their data.
 - `API/tests` (`api`) checks HTTP adapter decisions by calling controllers or
   related classes directly. Use in-memory adapters for dependencies.
+  Exercise request DTO constraints directly with Symfony Validator.
 - `tests/` (`http`) contains one short HTTP overview per module using Symfony's
   `WebTestCase`. Use one Symfony HTTP request and PostgreSQL per test. Cover
   each operation's success and one representative validation error.
 - DoctrineTestBundle isolates infrastructure and HTTP writes in transactions.
-- Run `make test-unit` for Domain, Application, and API without PostgreSQL,
-  or `make check` for all suites and the migration checks. See
+- Start with the narrowest test that exercises the changed behavior. Use
+  `make test-unit TEST_FILTER=TestClassOrMethod` for a focused run without
+  PostgreSQL. Run `make check` for the full suite and migration checks. See
   [Database migrations](README.md#database-migrations) for targeted runs.
 
 ## Code style

@@ -2,9 +2,9 @@
 
 namespace App\Product\Infrastructure;
 
+use App\Product\Application\ProductDetails;
 use App\Product\Application\ProductRepository;
 use App\Product\Application\Read\Pagination;
-use App\Product\Application\Read\ProductListItem;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
 use Doctrine\ORM\EntityManagerInterface;
@@ -30,14 +30,16 @@ final readonly class DoctrineProductRepository implements ProductRepository
 
     public function page(Pagination $pagination): array
     {
-        return $this->entityManager->createQueryBuilder()
-            ->select('NEW '.ProductListItem::class.'(product.name, product.price, product.category)')
+        $products = $this->entityManager->createQueryBuilder()
+            ->select('product')
             ->from(Product::class, 'product')
             ->orderBy('product.id', 'ASC')
             ->setFirstResult($pagination->offset())
             ->setMaxResults($pagination->limit)
             ->getQuery()
             ->getResult();
+
+        return array_map(ProductDetails::fromProduct(...), $products);
     }
 
     public function save(Product $product): void

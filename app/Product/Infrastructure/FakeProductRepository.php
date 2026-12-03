@@ -2,9 +2,9 @@
 
 namespace App\Product\Infrastructure;
 
+use App\Product\Application\ProductDetails;
 use App\Product\Application\ProductRepository;
 use App\Product\Application\Read\Pagination;
-use App\Product\Application\Read\ProductListItem;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
 use Symfony\Component\Uid\Uuid;
@@ -58,7 +58,7 @@ final class FakeProductRepository implements ProductRepository
         usort($products, static fn (Product $left, Product $right): int => strcmp($left->id()->toString(), $right->id()->toString()));
 
         return array_map(
-            static fn (Product $product): ProductListItem => new ProductListItem($product->name(), $product->price(), $product->category()),
+            ProductDetails::fromProduct(...),
             array_slice($products, $pagination->offset(), $pagination->limit),
         );
     }

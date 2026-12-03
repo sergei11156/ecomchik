@@ -8,6 +8,18 @@ use Symfony\Component\Validator\Validation;
 
 final class UpdateProductValidationTest extends TestCase
 {
+    public function testRejectsWeightOverflow(): void
+    {
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+        $changes = new UpdateProduct();
+        $changes->weight = INF;
+
+        $violations = $validator->validate($changes);
+
+        self::assertCount(1, $violations);
+        self::assertSame('weight', $violations[0]->getPropertyPath());
+    }
+
     public function testAllowsOmittedRequiredFieldsAndRejectsExplicitNulls(): void
     {
         $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();

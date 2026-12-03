@@ -110,6 +110,12 @@ vendor/bin/phpunit --testsuite domain,application,api
 vendor/bin/phpunit --testsuite infrastructure,http
 ```
 
+To run one test class or method without PostgreSQL:
+
+```sh
+make test-unit TEST_FILTER=testRejectsWeightOverflow
+```
+
 PostgreSQL data persists in a named Docker volume when containers are stopped or recreated. Doctrine migrations can be applied from the running development PHP container:
 
 ```sh

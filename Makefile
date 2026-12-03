@@ -3,6 +3,7 @@
 DEV_COMPOSE := docker compose
 export DEV_UID := $(shell id -u)
 export DEV_GID := $(shell id -g)
+export TEST_FILTER
 PROD_PROJECT_NAME := $(if $(COMPOSE_PROJECT_NAME),$(COMPOSE_PROJECT_NAME),$(shell basename "$(CURDIR)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_-]//g; s/^[^a-z0-9]*//')-prod)
 PROD_COMPOSE := COMPOSE_PROJECT_NAME=$(PROD_PROJECT_NAME) docker compose -f compose.yaml -f compose.prod.yaml
 
@@ -48,8 +49,10 @@ composer-install:
 	$(DEV_COMPOSE) exec -T php-fpm composer install --no-interaction
 
 test-unit:
-	$(DEV_COMPOSE) run --rm --no-deps -T -e APP_ENV=test php-fpm \
-		vendor/bin/phpunit --testsuite domain,application,api
+	@set -eu; \
+		if [ -n "$${TEST_FILTER:-}" ]; then set -- --filter "$$TEST_FILTER"; fi; \
+		$(DEV_COMPOSE) run --rm --no-deps -T -e APP_ENV=test php-fpm \
+			vendor/bin/phpunit --testsuite domain,application,api "$$@"
 
 check coverage:
 	$(DEV_COMPOSE) up -d --wait database php-fpm

@@ -43,6 +43,7 @@ final class UpdateProduct
     }
 
     #[Assert\PositiveOrZero]
+    #[Assert\LessThanOrEqual(PHP_FLOAT_MAX)]
     public ?float $weight = null {
         set { $this->weight = $value; $this->provided['weight'] = true; }
     }

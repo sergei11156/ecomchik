@@ -2,9 +2,9 @@
 
 namespace App\Product\Infrastructure\tests;
 
+use App\Product\Application\ProductDetails;
 use App\Product\Application\ProductRepository;
 use App\Product\Application\Read\Pagination;
-use App\Product\Application\Read\ProductListItem;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
 use Doctrine\ORM\EntityManagerInterface;
@@ -52,7 +52,10 @@ final class DoctrineProductRepositoryTest extends KernelTestCase
         $pagination = new Pagination();
         $pagination->limit = 1;
         $pagination->page = 2;
-        self::assertEquals([new ProductListItem('Coffee grinder', 1200, 'Appliances')], $this->repository->page($pagination));
+        self::assertEquals(
+            [new ProductDetails($second->toString(), 'Coffee grinder', 1200, 'Appliances', null, null)],
+            $this->repository->page($pagination),
+        );
         $pagination->page = 3;
         self::assertSame([], $this->repository->page($pagination));
     }
