@@ -19,6 +19,9 @@ final readonly class CreateProduct
         public ?string $category = null,
         #[Assert\NotBlank(allowNull: true)]
         public ?string $description = null,
+        #[Assert\PositiveOrZero]
+        #[Assert\LessThanOrEqual(PHP_FLOAT_MAX)]
+        public ?float $weight = null,
     ) {
     }
 }

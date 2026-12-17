@@ -19,6 +19,7 @@ final class CreateProductHandlerTest extends TestCase
         $stored = $repository->find(ProductId::fromString($created->id));
 
         self::assertSame('Coffee grinder', $stored->name());
+        self::assertNull($stored->weight());
         self::assertSame(1200, $created->price);
     }
 }

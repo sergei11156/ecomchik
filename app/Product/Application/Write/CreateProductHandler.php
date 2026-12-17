@@ -22,7 +22,7 @@ class CreateProductHandler
             description: $createProduct->description,
             price: $createProduct->price,
             category: $createProduct->category,
-            weight: null,
+            weight: $createProduct->weight,
         );
         $this->repository->save($product);
 

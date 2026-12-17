@@ -30,6 +30,7 @@ final class ProductApiTest extends WebTestCase
             'name' => '  Coffee grinder  ',
             'price' => 1200,
             'category' => '  Appliances  ',
+            'weight' => 1.5,
         ]);
 
         self::assertResponseStatusCodeSame(Response::HTTP_CREATED);
@@ -42,8 +43,12 @@ final class ProductApiTest extends WebTestCase
             'price' => 1200,
             'category' => 'Appliances',
             'description' => null,
-            'weight' => null,
+            'weight' => 1.5,
         ], $details);
+
+        $this->entityManager->clear();
+        $stored = $this->repository->find(ProductId::fromString($details['id']));
+        self::assertSame(1.5, $stored->weight());
     }
 
     public function testListsProducts(): void
