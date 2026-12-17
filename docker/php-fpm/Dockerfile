@@ -15,7 +15,7 @@ COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
 FROM base AS dev
 
 RUN --mount=type=bind,from=extension_installer,source=/usr/bin/install-php-extensions,target=/usr/local/bin/install-php-extensions \
-    install-php-extensions xdebug
+    install-php-extensions xdebug mbstring sockets
 
 COPY docker/php-fpm/conf.d/xdebug.ini /usr/local/etc/php/conf.d/zz-xdebug.ini
 

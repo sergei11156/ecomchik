@@ -1,0 +1,46 @@
+doctrine:
+    dbal:
+        types:
+            product_id: App\Product\Infrastructure\ProductIdType
+    orm:
+        mappings:
+            Product:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/Product/Domain'
+                prefix: 'App\Product\Domain'
+
+doctrine_migrations:
+    migrations_paths:
+        'App\Product\Migrations': '%kernel.project_dir%/Product/Migrations'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\Product\:
+        resource: '../'
+        exclude:
+            - '../Domain/'
+            - '../Application/tests/'
+            - '../Fixtures/'
+            - '../Infrastructure/tests/'
+            - '../API/tests/'
+            - '../Migrations/'
+            - '../config/'
+            - '../tests/'
+
+when@dev:
+    services:
+        App\Product\Fixtures\:
+            resource: '../Fixtures/'
+            autowire: true
+            autoconfigure: true
+
+when@test:
+    services:
+        App\Product\Fixtures\:
+            resource: '../Fixtures/'
+            autowire: true
+            autoconfigure: true
