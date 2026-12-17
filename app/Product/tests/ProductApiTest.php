@@ -6,6 +6,7 @@ use App\Product\Application\ProductRepository;
 use App\Product\Domain\Product;
 use App\Product\Domain\ProductId;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +28,7 @@ final class ProductApiTest extends WebTestCase
     public function testCreatesProductAndNormalizesText(): void
     {
         $this->client->jsonRequest('POST', '/products', [
-            'name' => '  Coffee grinder  ',
+            'name' => " \u{00A0}Coffee grinder\u{2003}",
             'price' => 1200,
             'category' => '  Appliances  ',
             'weight' => 1.5,
@@ -93,7 +94,7 @@ final class ProductApiTest extends WebTestCase
         $id = $this->saveCoffeeGrinder();
 
         $this->client->jsonRequest('PATCH', '/products/'.$id->toString(), [
-            'name' => '  Electric grinder  ',
+            'name' => "\u{202F}Electric grinder \u{00A0}",
             'description' => null,
         ]);
 
@@ -125,9 +126,30 @@ final class ProductApiTest extends WebTestCase
         self::assertNull($this->repository->find($id));
     }
 
-    public function testRejectsInvalidInput(): void
+    public static function invalidText(): iterable
     {
-        $this->client->jsonRequest('POST', '/products', ['name' => '   ', 'price' => 1200]);
+        yield 'blank name' => ['name', "\u{00A0}"];
+        yield 'blank category' => ['category', " \u{2003}\t"];
+        yield 'blank description' => ['description', "\u{202F}\n"];
+        yield 'NUL in name' => ['name', "A\0B"];
+        yield 'NUL in category' => ['category', "A\0B"];
+        yield 'NUL in description' => ['description', "A\0B"];
+        yield 'trailing NUL' => ['name', "A\0"];
+    }
+
+    #[DataProvider('invalidText')]
+    public function testRejectsInvalidTextOnCreate(string $field, string $value): void
+    {
+        $this->client->jsonRequest('POST', '/products', [$field => $value] + ['name' => 'Coffee grinder', 'price' => 1200]);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+    }
+
+    #[DataProvider('invalidText')]
+    public function testRejectsInvalidTextOnUpdate(string $field, string $value): void
+    {
+        $id = $this->saveCoffeeGrinder();
+        $this->client->jsonRequest('PATCH', '/products/'.$id->toString(), [$field => $value]);
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
     }

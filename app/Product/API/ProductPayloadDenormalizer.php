@@ -28,8 +28,9 @@ final readonly class ProductPayloadDenormalizer implements DenormalizerInterface
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         foreach (['name', 'category', 'description'] as $field) {
-            if (\is_string($data[$field] ?? null)) {
-                $data[$field] = trim($data[$field]);
+            // mb_trim() also strips outer NUL bytes, which the validator must reject.
+            if (\is_string($data[$field] ?? null) && !str_contains($data[$field], "\0")) {
+                $data[$field] = mb_trim($data[$field]);
             }
         }
 

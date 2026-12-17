@@ -11,6 +11,7 @@ final class UpdateProduct
     private array $provided = [];
 
     #[Assert\NotBlank(allowNull: true)]
+    #[Assert\Regex('/\x00/', match: false)]
     #[Assert\Length(max: 255)]
     public ?string $name = null {
         set {
@@ -26,6 +27,7 @@ final class UpdateProduct
     }
 
     #[Assert\NotBlank(allowNull: true)]
+    #[Assert\Regex('/\x00/', match: false)]
     #[Assert\Length(max: 255)]
     public ?string $category = null {
         set {
@@ -35,6 +37,7 @@ final class UpdateProduct
     }
 
     #[Assert\NotBlank(allowNull: true)]
+    #[Assert\Regex('/\x00/', match: false)]
     public ?string $description = null {
         set {
             $this->description = $value;
